@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Çukur Haritası</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; }
+    #harita { height: 70vh; width: 100%; }
+    #ust { padding: 12px 16px; background: #1a1a2e; color: #fff; }
+    #ust h1 { margin: 0 0 4px; font-size: 18px; }
+    #ust span { font-size: 13px; opacity: 0.8; }
+    #liste { padding: 8px 16px; max-height: 26vh; overflow-y: auto; }
+    .kayit { padding: 6px 0; border-bottom: 1px solid #eee; font-size: 13px; }
+    .kayit b { color: #c0392b; }
+    .popup img { width: 200px; border-radius: 4px; display: block; margin-top: 6px; }
+    .popup-baslik { font-weight: 600; color: #c0392b; }
+  </style>
+</head>
+<body>
+  <div id="ust">
+    <h1>🕳️ Çukur Tespit Haritası</h1>
+    <span id="ozet">Yükleniyor...</span>
+  </div>
+  <div id="harita"></div>
+  <div id="liste"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    const harita = L.map('harita').setView([40.9055, 31.1699], 16);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '© OpenStreetMap'
+    }).addTo(harita);
+
+    async function yukle() {
+      let veriler = [];
+      try {
+        const r = await fetch('pothole_log.json');
+        veriler = await r.json();
+      } catch (e) {
+        document.getElementById('ozet').textContent = 'pothole_log.json okunamadi';
+        return;
+      }
+
+      const fixliler = veriler.filter(v => v.gps_fix && v.lat && v.lon);
+      document.getElementById('ozet').textContent =
+        `${veriler.length} çukur kaydı · ${fixliler.length} tanesi GPS konumlu`;
+
+      const sinirlar = [];
+      const liste = document.getElementById('liste');
+
+      veriler.forEach(v => {
+        // liste girisi
+        const d = document.createElement('div');
+        d.className = 'kayit';
+        const konum = v.gps_fix ? `${v.lat.toFixed(5)}, ${v.lon.toFixed(5)}` : 'GPS yok';
+        d.innerHTML = `<b>#${v.no}</b> — ${v.zaman} — ${konum} — füzyon %${Math.round(v.fusion*100)}`;
+        liste.appendChild(d);
+
+        // harita marker (sadece GPS'li olanlar)
+        if (v.gps_fix && v.lat && v.lon) {
+          const m = L.marker([v.lat, v.lon]).addTo(harita);
+          const popup = `
+            <div class="popup">
+              <div class="popup-baslik">Çukur #${v.no}</div>
+              ${v.zaman}<br>
+              IMU %${Math.round(v.imu*100)} · Kamera %${Math.round(v.cam*100)} · Füzyon %${Math.round(v.fusion*100)}<br>
+              <small>${v.lat.toFixed(6)}, ${v.lon.toFixed(6)}</small>
+              <img src="${v.foto}" onerror="this.style.display='none'">
+            </div>`;
+          m.bindPopup(popup);
+          sinirlar.push([v.lat, v.lon]);
+        }
+      });
+
+      if (sinirlar.length > 0) {
+        harita.fitBounds(sinirlar, { padding: [50, 50], maxZoom: 17 });
+      }
+    }
+    yukle();
+  </script>
+</body>
+</html>

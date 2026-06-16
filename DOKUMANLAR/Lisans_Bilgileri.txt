@@ -1,0 +1,84 @@
+==============================================================================
+ LİSANS BİLGİLERİ
+ Gömülü Sistem Tabanlı Kamera ve Sensör Füzyonu ile Yol Çukuru Tespit Sistemi
+==============================================================================
+
+Proje sahibi : Osman ABAK
+Kurum        : Düzce Üniversitesi, Mühendislik Fakültesi, Bilgisayar Mühendisliği
+Danışman     : Doç. Dr. Enver Küçükkülahlı
+Yıl          : 2026
+
+
+------------------------------------------------------------------------------
+1. PROJE KODU
+------------------------------------------------------------------------------
+Bu projenin kaynak kodu (ESP32 gömülü yazılımı ve Raspberry Pi Python yazılımı)
+akademik bir bitirme/mezuniyet tezi kapsamında geliştirilmiştir. Kod, eğitim ve
+akademik değerlendirme amaçlıdır. Ticari kullanım veya yeniden dağıtım öncesinde,
+aşağıda listelenen üçüncü taraf bileşenlerin lisans koşulları mutlaka gözden
+geçirilmelidir.
+
+ÖNEMLİ UYARI: Bu projede kamera tespiti için kullanılan Ultralytics YOLOv8
+çatısı AGPL-3.0 lisanslıdır. AGPL-3.0; türetilmiş çalışmaların ve ağ üzerinden
+hizmet veren uygulamaların kaynak kodunun da aynı lisansla paylaşılmasını
+gerektirir. Projenin Ultralytics YOLOv8 ile birlikte dağıtılması veya bir
+hizmet olarak sunulması durumunda bu yükümlülük dikkate alınmalıdır. Ticari
+kullanım için Ultralytics'ten ticari lisans alınabilir.
+
+
+------------------------------------------------------------------------------
+2. KULLANILAN ÜÇÜNCÜ TARAF KÜTÜPHANELERİ VE LİSANSLARI
+------------------------------------------------------------------------------
+Aşağıdaki lisans bilgileri ilgili projelerin genel kabul gören lisanslarına
+dayanmaktadır. Kesin koşullar için her kütüphanenin kendi LICENSE dosyasına
+ve kullanılan sürümüne başvurulmalıdır.
+
+  Kütüphane / Araç           Kullanım amacı                 Lisans
+  -------------------------- ------------------------------ ------------------
+  Ultralytics YOLOv8         Kamera modeli (eğitim/çıkarım) AGPL-3.0
+  TensorFlow / Keras         IMU modeli (1D-CNN) eğitimi    Apache-2.0
+  ai-edge-litert (LiteRT)    Pi'de IMU modeli çıkarımı      Apache-2.0
+  Chirale_TensorFlowLite     ESP32'de model çıkarımı        Apache-2.0 *
+  OpenCV                     Görüntü işleme                 Apache-2.0 **
+  Flask                      Web izleme arayüzü (pano)      BSD-3-Clause
+  picamera2                  Pi kamera erişimi              BSD-2-Clause
+  gpiozero                   Pi GPIO / motor denetimi       BSD-3-Clause
+  pynmea2                    GPS NMEA cümle ayrıştırma      MIT
+  NumPy                      Sayısal işlemler               BSD-3-Clause
+
+   * Chirale_TensorFlowLite, TensorFlow Lite Micro (Apache-2.0) tabanlıdır.
+  ** OpenCV 4.5.0 ve sonrası Apache-2.0; daha eski sürümler 3-Clause BSD.
+
+Lisans tam metinleri:
+  Apache-2.0    : https://www.apache.org/licenses/LICENSE-2.0
+  AGPL-3.0      : https://www.gnu.org/licenses/agpl-3.0.html
+  BSD-3-Clause  : https://opensource.org/license/bsd-3-clause
+  BSD-2-Clause  : https://opensource.org/license/bsd-2-clause
+  MIT           : https://opensource.org/license/mit
+
+
+------------------------------------------------------------------------------
+3. KULLANILAN VERİ KÜMELERİ
+------------------------------------------------------------------------------
+Model eğitiminde kullanılan veri kümeleri açık erişimli kaynaklardan elde
+edilmiş ve FAIR ilkeleri gözetilerek yönetilmiştir. Her veri kümesinin
+kullanım/lisans koşulları, ilgili kaynağın kendi sayfasında belirtilmiştir.
+
+  Veri kümesi                 Modalite   Kaynak
+  --------------------------- ---------- ------------------------------------
+  TinyML-Pothole-Detection    İvme       GitHub (sadekmunawar)
+  Road_Damage_Detection       İvme       GitHub (frenzytejask98)
+  dataset-pothole             Görüntü    GitHub (michelpf)
+
+Veri kümeleri ilgili sahiplerine aittir; bu projede yalnızca model eğitimi
+amacıyla kullanılmıştır. Yeniden dağıtım, her kaynağın kendi koşullarına tabidir.
+
+
+------------------------------------------------------------------------------
+4. SORUMLULUK REDDİ
+------------------------------------------------------------------------------
+Bu yazılım "olduğu gibi" sağlanmaktadır; herhangi bir açık ya da örtük garanti
+verilmez. Sistem bir araştırma/eğitim prototipidir ve güvenlik açısından kritik
+uygulamalarda doğrulama yapılmadan kullanılmamalıdır.
+
+==============================================================================
